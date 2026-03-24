@@ -50,6 +50,15 @@ public class Auto {
         }
     }
 
+    public boolean hasFahrer() {
+        for (Person p : insassen) {
+            if (p != null && p.getIstFahrer()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void fahrerWechseln(Person a) {
         if (a == null) {
             System.out.println("Keine Person angegeben.");
@@ -68,13 +77,6 @@ public class Auto {
             return;
         }
 
-        if (a.getIstFahrer()) {
-            a.setIstFahrer(false);
-            System.out.println(a.getName() + " ist jetzt Beifahrer.");
-            System.out.println("Es gibt jetzt keinen Fahrer mehr im Auto. Bitte einen neuen Fahrer auswählen.");
-            return;
-        }
-
         // Setze aktuellen Fahrer (falls vorhanden) auf Beifahrer.
         for (Person p : insassen) {
             if (p != null && p.getIstFahrer()) {
@@ -87,6 +89,10 @@ public class Auto {
     }
 
     public void fahren(int streckeMeter) {
+        if (!hasFahrer()) {
+            System.out.println("Kein Fahrer im Auto! Kann nicht fahren.");
+            return;
+        }
         if (streckeMeter < 0) {
             System.out.println("Man kann keine negativen Meter fahren!");
             return;

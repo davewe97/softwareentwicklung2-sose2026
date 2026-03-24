@@ -12,6 +12,6 @@ public class App {
         Auto audiAuto = new Auto(4, "Audi");
         audiAuto.addInsasse(new Person("Clara", true));
         audiAuto.printInsassen();
-        audiAuto.fahren(12000);
+        audiAuto.fahren(120);
     }
 }
